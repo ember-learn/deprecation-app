@@ -1,7 +1,7 @@
 ---
 title: 'this.get and this.set'
 until: 8.0.0
-since: 7.4.0
+since: 7.5.0
 ---
 
 The `get` and `set` methods from `@ember/object/observable` are deprecated. This also applies to all built-in `Ember.Object` descendants.
