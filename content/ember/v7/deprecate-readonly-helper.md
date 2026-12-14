@@ -91,29 +91,3 @@ export default class Counter extends Component {
 The child copies `@count` one time, when Ember creates it.
 Later changes to `this.total` in the caller do not reach the child.
 If the child must follow those changes, read `@count` directly in the child, and pass a function from the caller that changes `this.total`.
-
-### If you cannot change the child yet
-
-Wrap the value in a helper that returns its argument.
-Ember runs the helper again when `this.total` changes, so the child still gets each new value.
-The child cannot write back through a helper result. If the child sets `count`, only its own copy changes.
-This is the same behavior that `readonly` gives.
-
-```js
-// app/helpers/one-way.js
-export default function oneWay(value) {
-  return value;
-}
-```
-
-Before:
-
-```handlebars
-{{my-child count=(readonly this.total)}}
-```
-
-After:
-
-```handlebars
-{{my-child count=(one-way this.total)}}
-```
