@@ -125,4 +125,4 @@ Or assign a new array to a `@tracked` property:
 this.list = this.list.toSpliced(2, 1);
 ```
 
-For more background, read [RFC 1269](https://github.com/emberjs/rfcs/pull/1269).
+For more background, read [RFC 1270](https://github.com/emberjs/rfcs/pull/1270).
