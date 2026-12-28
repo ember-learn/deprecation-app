@@ -14,10 +14,17 @@ To clear this build-time deprecation, you may need to upgrade any of the followi
  - ember-cli-htmlbars 7.0.0
  - babel-plugin-ember-template-compilation 3.1.0 or 4.0.0
  - ember-auto-import 2.13.1
- - @embroider/compat 4.1.16
+ - @embroider/compat 4.1.17
  - @embroider/core 4.4.7
 
 Of these, ember-cli-htmlbars is the only one that must be recursively updated -- if any of your addons depend on ember-cli-htmlbars 6.x, you will continue to hit this deprecation warning and won't be able to upgrade Ember 7 until it's addressed. It is usually safe to use your package manager to override the ember-cli-htmlbars version, because the vast majority of v1 addons don't care which version they're using.
+
+Some of these need more than a version bump:
+
+- An app that builds with Vite and does not use ember-cli-htmlbars itself can remove it from `package.json`. Addons that need it bring their own copy, so the override above can still apply.
+- Lockfiles can hold on to old copies. For example, `ember-tracked-storage-polyfill` 1.0.0, a dependency of `tracked-built-ins` before 4.1.1, brings in ember-cli-htmlbars 5. Upgrade `tracked-built-ins`, or update the polyfill to 1.0.1.
+- If your Babel config sets `compilerPath: 'ember-source/dist/ember-template-compiler.js'` for babel-plugin-ember-template-compilation, remove that option. The minimum versions above find the right compiler by themselves.
+- babel-plugin-ember-template-compilation is asynchronous since version 3. If ESLint then fails with "You appear to be using an async plugin/preset, but Babel has been called synchronously", import the parser from `@babel/eslint-parser/experimental-worker` instead of `@babel/eslint-parser`.
 
 ### Runtime use of ember.debug.js, ember.prod.js, ember-testing.js AMD bundles
 
